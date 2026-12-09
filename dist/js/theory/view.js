@@ -1,6 +1,6 @@
-import { theoryLessons } from './theory-content.js';
-import { icon } from './icons.js';
-import { labWidgets, bindTheoryLab } from './theory-lab.js';
+import { theoryLessons } from './content.js';
+import { icon } from '../icons.js';
+import { labWidgets, bindTheoryLab } from './lab.js';
 
 const strings = [
   ['6ª corda · Mi grave',40], ['5ª corda · Lá',45], ['4ª corda · Ré',50],

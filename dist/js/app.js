@@ -1,11 +1,11 @@
-import { exercises, phases, techniques, noiseLevels, difficulties, tones } from './data.js';
+import { exercises, phases, techniques, noiseLevels, difficulties, tones } from './practice/data.js';
 import { icon } from './icons.js';
-import { theoryView, bindTheory, stopTheoryAudio } from './theory.js';
+import { theoryView, bindTheory, stopTheoryAudio } from './theory/view.js';
 import {
   exerciseById, techniqueById, exerciseKey, songKey, exerciseFor, control,
   completedExercise, recommendedExercise, targets, getTarget, getPart,
   songStats, attemptTitle, sortAttempts
-} from './model.js';
+} from './practice/model.js';
 
 const storageKey = 'estacao-do-drive-v1';
 const main = document.querySelector('#main');
@@ -117,7 +117,7 @@ function dashboard() {
     ${pageHeading('Painel de prática','Controle o ruído e conecte seus trechos até tocar a música inteira.',
       `<span class="date-stamp">${icon('calendar')}${esc(todayLong())}</span>`)}
     <article class="hero">
-      <img class="hero-image" src="guitarra.webp" alt="" fetchpriority="high">
+      <img class="hero-image" src="assets/guitarra.webp" alt="" fetchpriority="high">
       <div class="hero-content">
         <p class="eyebrow">${icon('bolt')} Próximo exercício recomendado</p>
         <h2>${esc(suggested.name)}</h2>

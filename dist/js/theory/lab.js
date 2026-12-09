@@ -1,5 +1,5 @@
-import { icon } from './icons.js';
-import { earModes, makeEarRound, noteEvent } from './theory-ear.js';
+import { icon } from '../icons.js';
+import { earModes, makeEarRound, noteEvent } from './ear.js';
 
 const meters = {
   '2/4':{beats:2, divisions:2}, '3/4':{beats:3, divisions:2}, '4/4':{beats:4, divisions:2},
