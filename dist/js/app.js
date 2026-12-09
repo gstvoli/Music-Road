@@ -1,6 +1,7 @@
 import { exercises, phases, techniques, noiseLevels, difficulties, tones } from './practice/data.js';
 import { icon } from './icons.js';
 import { theoryView, bindTheory, stopTheoryAudio } from './theory/view.js';
+import { tunerView, bindTuner, stopTuner } from './tuner/view.js';
 import {
   exerciseById, techniqueById, exerciseKey, songKey, exerciseFor, control,
   completedExercise, recommendedExercise, targets, getTarget, getPart,
@@ -27,6 +28,7 @@ const pages = [
   ['painel','Painel','home'],
   ['trilha','Trilha de prática','guitar'],
   ['teoria','Teoria musical','book'],
+  ['afinador','Afinador','wave'],
   ['repertorio','Repertório','music'],
   ['historico','Histórico','history'],
   ['comparar','Comparar tentativas','compare'],
@@ -360,7 +362,7 @@ function progressView() {
     </section>`;
 }
 
-const views = {painel:dashboard,trilha:pathway,teoria:theoryView,repertorio:repertoire,historico:history,comparar:comparisonPage,progresso:progressView};
+const views = {painel:dashboard,trilha:pathway,teoria:theoryView,afinador:tunerView,repertorio:repertoire,historico:history,comparar:comparisonPage,progresso:progressView};
 const currentPage = () => {
   const route = location.hash.slice(1);
   if (route.startsWith('teoria/')) return 'teoria';
@@ -375,8 +377,10 @@ function render({focus = false} = {}) {
   ).join('')}`;
   const lessonId = page === 'teoria' ? location.hash.split('/')[1] : undefined;
   stopTheoryAudio();
+  stopTuner();
   main.innerHTML = views[page](lessonId);
   if (page === 'teoria') bindTheory(main,lessonId);
+  if (page === 'afinador') bindTuner(main);
   if (focus) {
     main.focus({preventScroll:true});
     window.scrollTo(0,0);
