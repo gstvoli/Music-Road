@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101013">
+  <meta name="description" content="Estúdio de prática de guitarra elétrica. Controle ruídos, acompanhe suas tentativas e leve seus trechos até a música completa.">
+  <title>Estação do Drive | Estúdio de prática</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#painel" aria-label="Estação do Drive, painel">
+        <span id="brand-icon" class="brand-icon"></span>
+        <span>Estação<span class="brand-accent"> do Drive</span><small>ESTÚDIO DE PRÁTICA</small></span>
+      </a>
+      <nav id="nav" aria-label="Menu principal"></nav>
+      <div class="sidebar-bottom">
+        <div class="studio-card">
+          <span id="studio-icon" class="studio-icon"></span>
+          <div><strong>Seu estúdio</strong><small>Dados neste navegador</small></div>
+        </div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-location"><span id="location-icon"></span><span>Estúdio</span><span class="location-divider">/</span><strong id="breadcrumb">Painel</strong></div>
+        <button type="button" class="button button-primary topbar-action" data-action="new-session"></button>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
