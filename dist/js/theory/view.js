@@ -15,7 +15,7 @@ function fretCells(string) {
     const midi = string + fret;
     const pitch = midi % 12;
     const description = `${pitchNames[pitch]}, oitava ${Math.floor(midi / 12) - 1}`;
-    return `<button type="button" class="theory-fret ${fret === 0 || fret === 12 ? 'theory-octave' : ''}" data-midi="${midi}" aria-label="Ouvir ${description}, ${fret ? 'casa ' + fret : 'corda solta'}">
+    return `<button type="button" class="theory-fret ${fret === 0 || fret === 12 ? 'theory-octave' : ''}" data-fret="${fret}" aria-label="Ouvir ${description}, ${fret ? 'casa ' + fret : 'corda solta'}">
       <span>${fret || 'Solta'}</span><strong>${letterNames[pitch]}</strong>
     </button>`;
   }).join('');
@@ -26,7 +26,7 @@ const widgets = {
   fretboard:() => `
     <div class="card theory-interactive" data-theory-widget="fretboard">
       <div class="theory-example-heading">${icon('strings')}<h3>Explore as casas</h3></div>
-      <p>Escolha a corda e pressione uma casa para ouvir a nota de referência. Compare as casas solta e 12.</p>
+      <p>Escolha a corda e clique numa casa para ouvir uma gravação de violão de nylon. Compare a corda solta com a 12ª casa.</p>
       <label class="field theory-string">Corda
         <select id="theory-string">${strings.map(([label,midi]) => `<option value="${midi}">${label}</option>`).join('')}</select>
       </label>
@@ -132,13 +132,18 @@ export function theoryView(id) {
 let audioContext;
 let playback;
 let playbackVersion = 0;
+const guitarRecordings = new Map();
+// Each MP3 contains consecutive 2.4-second slots from the open string through fret 12.
+const guitarSlotSeconds = 2.4;
 
 export function stopTheoryAudio() {
   playbackVersion++;
-  if (!playback) return;
-  playback.output.disconnect();
-  clearTimeout(playback.finished);
+  const previous = playback;
   playback = undefined;
+  if (!previous) return;
+  previous.output.disconnect();
+  previous.source?.stop();
+  clearTimeout(previous.finished);
 }
 
 async function startAudio() {
@@ -182,12 +187,50 @@ async function playLabExample(example, finish) {
   audio.finished = setTimeout(finish,(example.duration + .08) * 1000);
 }
 
-async function playNote(midi, feedback) {
-  const audio = await startAudio();
-  if (!audio || !feedback.isConnected) return;
-  playTone(audio.output,audioContext.currentTime + .02,noteFrequency(midi),.65,.17,'triangle');
-  feedback.textContent = `${pitchNames[midi % 12]} · oitava ${Math.floor(midi / 12) - 1}`;
-  audio.finished = setTimeout(stopTheoryAudio,750);
+function loadGuitarRecording(string) {
+  if (!guitarRecordings.has(string)) {
+    const request = fetch(new URL(`../../assets/violao-corda-${string}.mp3`, import.meta.url))
+      .then(response => {
+        if (!response.ok) throw new Error('A gravação não pôde ser carregada.');
+        return response.arrayBuffer();
+      })
+      .then(encoded => audioContext.decodeAudioData(encoded))
+      .catch(error => {
+        guitarRecordings.delete(string);
+        throw error;
+      });
+    guitarRecordings.set(string,request);
+  }
+  return guitarRecordings.get(string);
+}
+
+async function playGuitarNote(string, fret, feedback) {
+  const pending = startAudio();
+  const version = playbackVersion;
+  try {
+    const audio = await pending;
+    if (!audio || !feedback.isConnected) return;
+    feedback.textContent = 'Carregando gravação…';
+    const buffer = await loadGuitarRecording(string);
+    if (audio !== playback || !feedback.isConnected) return;
+
+    const source = audioContext.createBufferSource();
+    source.buffer = buffer;
+    source.connect(audio.output);
+    source.onended = () => {
+      if (audio !== playback) return;
+      audio.source = undefined;
+      stopTheoryAudio();
+    };
+    source.start(0,fret * guitarSlotSeconds,guitarSlotSeconds);
+    audio.source = source;
+    const midi = strings[6 - string][1] + fret;
+    feedback.textContent = `${pitchNames[midi % 12]} · oitava ${Math.floor(midi / 12) - 1}`;
+  } catch {
+    if (version !== playbackVersion || !feedback.isConnected) return;
+    stopTheoryAudio();
+    feedback.textContent = 'A gravação não pôde ser reproduzida. Tente tocar a nota novamente.';
+  }
 }
 
 async function playRhythm(mode, feedback, stopButton) {
@@ -230,16 +273,15 @@ export function bindTheory(root, id) {
   if (fretboard) {
     const frets = fretboard.querySelector('#theory-frets');
     const feedback = fretboard.querySelector('#fret-feedback');
-    fretboard.querySelector('select').addEventListener('change', event => {
+    const stringSelect = fretboard.querySelector('select');
+    stringSelect.addEventListener('change', event => {
       stopTheoryAudio();
       feedback.textContent = '';
       frets.innerHTML = fretCells(Number(event.target.value));
     });
     frets.addEventListener('click', event => {
-      const note = event.target.closest('[data-midi]');
-      if (note) void playNote(Number(note.dataset.midi),feedback).catch(() => {
-        feedback.textContent = 'O navegador não conseguiu reproduzir a nota.';
-      });
+      const note = event.target.closest('[data-fret]');
+      if (note) void playGuitarNote(6 - stringSelect.selectedIndex,Number(note.dataset.fret),feedback);
     });
   }
 

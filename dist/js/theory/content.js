@@ -21,7 +21,7 @@ export const theoryLessons = [
     practice:'Toque o Lá da 6ª corda, na casa 5, no tempo 1. Encerre no tempo 2. Toque a 5ª solta no tempo 3 e encerre no tempo 4. Escute se a primeira corda continua vibrando depois da troca. Faça em som limpo e depois com drive.',
     exercise:'soltas-1',
     quiz:{question:'Qual nota está na 3ª casa da 5ª corda?', options:['Si (B)','Dó (C)','Ré (D)'], answer:1, why:'A 5ª corda solta é Lá. Da casa 0 à 3, você passa por Lá♯/Si♭, Si e Dó.'},
-    sources:[['Fender · Afinação padrão','https://www.fender.com/articles/setup/standard-tuning-how-eadgbe-came-to-be'],['Fender · Como ler tablaturas','https://www.fender.com/articles/techniques/how-to-read-tabs'],fundamentals]
+    sources:[['Fender · Afinação padrão','https://www.fender.com/articles/setup/standard-tuning-how-eadgbe-came-to-be'],['Fender · Como ler tablaturas','https://www.fender.com/articles/techniques/how-to-read-tabs'],fundamentals,['Meta Open Sound · Gravações de violão de nylon (CC0)','https://github.com/facebookincubator/Meta-open-sound/tree/main/systems/instruments/meta-nylon-guitar']]
   },
   {
     id:'maos-e-dedos', icon:'hand', color:'violet', title:'Mãos e dedos',
