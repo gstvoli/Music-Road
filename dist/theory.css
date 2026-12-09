@@ -94,3 +94,34 @@
   .theory-index a {padding:6px;font-size:.84rem}
   .theory-index a span {font-size:.7rem}
 }
+.theory-score-wrap {
+  margin-top:13px;
+  overflow:auto;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#211d24;
+}
+.theory-score-wrap canvas {
+  display:block;
+  width:100%;
+  max-width:690px;
+  min-width:480px;
+  height:auto;
+}
+[data-meter-counts] {display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.theory-beat {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:38px;
+  padding:4px 9px;
+  border:1px solid var(--border-light);
+  border-radius:7px;
+  color:var(--muted);
+}
+.theory-beat strong {color:var(--mint);font-size:1.05rem}
+.theory-beat:first-child {border-color:#654038;background:var(--coral-bg)}
+.theory-beat:first-child strong {color:var(--coral)}
+[data-ear-form] {margin-top:14px}
+[data-ear-form] fieldset {padding:0;margin:0;border:0;min-width:0}
+[data-ear-form] legend {padding:0;color:var(--text);font-weight:650}

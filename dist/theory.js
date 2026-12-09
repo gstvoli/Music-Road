@@ -1,5 +1,6 @@
 import { theoryLessons } from './theory-content.js';
 import { icon } from './icons.js';
+import { labWidgets, bindTheoryLab } from './theory-lab.js';
 
 const strings = [
   ['6ª corda · Mi grave',40], ['5ª corda · Lá',45], ['4ª corda · Ré',50],
@@ -21,6 +22,7 @@ function fretCells(string) {
 }
 
 const widgets = {
+  ...labWidgets,
   fretboard:() => `
     <div class="card theory-interactive" data-theory-widget="fretboard">
       <div class="theory-example-heading">${icon('strings')}<h3>Explore as casas</h3></div>
@@ -81,7 +83,7 @@ export function theoryView(id) {
   const previous = theoryLessons[position - 1];
   return `
     <div class="page-header">
-      <div><h1>Teoria musical</h1><p class="description">Do braço da guitarra à estrutura de uma música, com exemplos de rock e blues.</p></div>
+      <div><h1>Teoria musical</h1><p class="description">Do braço à estrutura da música, com leitura, escuta e prática para guitarra e violão.</p></div>
     </div>
     <div class="theory-layout">
       <nav class="card theory-index" aria-label="Tópicos de teoria musical">
@@ -106,7 +108,7 @@ export function theoryView(id) {
         ${renderExample(lesson.example)}
         ${widgets[lesson.widget]?.() ?? ''}
         <section class="card theory-practice">
-          <div class="theory-example-heading">${icon('target')}<h3>Pratique na guitarra</h3></div>
+          <div class="theory-example-heading">${icon('target')}<h3>Pratique no instrumento</h3></div>
           <p>${lesson.practice}</p>
           <div class="theory-audio-actions">
             <button type="button" class="button button-primary" data-action="exercise" data-id="${lesson.exercise}">${icon('guitar')} Abrir exercício da trilha</button>
@@ -163,11 +165,26 @@ function playTone(output, time, frequency, duration, level, type) {
   oscillator.stop(time + duration);
 }
 
+function noteFrequency(midi) {
+  return 440 * 2 ** ((midi - 69) / 12);
+}
+
+async function playLabExample(example, finish) {
+  const audio = await startAudio();
+  if (!audio) return;
+  const start = audioContext.currentTime + .08;
+  for (const event of example.events) {
+    for (const pitch of event.pitches) {
+      playTone(audio.output,start + event.at,noteFrequency(pitch),event.duration,event.volume / Math.sqrt(event.pitches.length),event.type);
+    }
+  }
+  audio.finished = setTimeout(finish,(example.duration + .08) * 1000);
+}
+
 async function playNote(midi, feedback) {
   const audio = await startAudio();
   if (!audio || !feedback.isConnected) return;
-  const frequency = 440 * 2 ** ((midi - 69) / 12);
-  playTone(audio.output,audioContext.currentTime + .02,frequency,.65,.17,'triangle');
+  playTone(audio.output,audioContext.currentTime + .02,noteFrequency(midi),.65,.17,'triangle');
   feedback.textContent = `${pitchNames[midi % 12]} · oitava ${Math.floor(midi / 12) - 1}`;
   audio.finished = setTimeout(stopTheoryAudio,750);
 }
@@ -192,6 +209,7 @@ async function playRhythm(mode, feedback, stopButton) {
 }
 
 export function bindTheory(root, id) {
+  bindTheoryLab(root,playLabExample,stopTheoryAudio);
   const lesson = resolveLesson(id);
   const form = root.querySelector('#theory-quiz');
   const result = root.querySelector('#quiz-feedback');

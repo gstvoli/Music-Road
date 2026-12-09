@@ -24,6 +24,28 @@ export const theoryLessons = [
     sources:[['Fender · Afinação padrão','https://www.fender.com/articles/setup/standard-tuning-how-eadgbe-came-to-be'],['Fender · Como ler tablaturas','https://www.fender.com/articles/techniques/how-to-read-tabs'],fundamentals]
   },
   {
+    id:'leitura', icon:'book', color:'violet', title:'Leitura musical',
+    intro:'Leia altura e duração na partitura e encontre no braço as notas que você viu no papel.',
+    sections:[
+      ['Pauta e clave de Sol','A pauta tem cinco linhas e quatro espaços, contados de baixo para cima. Na clave de Sol, a segunda linha é Sol. Da primeira à quinta linha, leia Mi, Sol, Si, Ré e Fá. Nos espaços, leia Fá, Lá, Dó e Mi. Linhas suplementares estendem a pauta. O Dó logo abaixo dela usa uma linha suplementar.'],
+      ['Como levar a nota ao braço','Na escrita usual para guitarra e violão, o instrumento soa uma oitava abaixo das alturas escritas. O Mi da primeira linha pode ser tocado na 4ª corda, casa 2. O Sol da segunda linha pode ser tocado na 3ª corda solta e o Si da terceira, na 2ª corda solta. A partitura indica a nota e, em alguns casos, a corda ou a digitação. A tablatura indica a posição diretamente.'],
+      ['Figuras, pausas e ponto de aumento','A posição da cabeça indica a altura. O formato da cabeça, a haste e as bandeirolas ajudam a ler a duração. Em 4/4, uma semínima vale um tempo e uma mínima vale dois. Um ponto acrescenta metade da duração da figura. Uma semínima pontuada dura um tempo e meio. Pausas ocupam tempo também. Conte e silencie a corda pela duração indicada.'],
+      ['Ligadura de prolongamento','A ligadura de prolongamento junta duas notas consecutivas da mesma altura. Faça um único ataque e some as durações, inclusive se houver uma barra de compasso no meio. No exemplo abaixo, o Si começa no terceiro tempo, cruza a barra e dura três tempos e meio. A próxima palhetada ocorre no “e” do tempo 2 do segundo compasso.'],
+      ['Acidentes e repetições','Sustenido eleva a nota, bemol abaixa e bequadro cancela um acidente. Uma armadura, junto da clave, indica quais notas recebem sustenidos ou bemóis em toda a peça até uma mudança de armadura. Um acidente escrito durante o compasso normalmente vale para aquela altura até a próxima barra. Ao chegar ao sinal de repetição final, volte ao sinal inicial correspondente ou ao começo se ele não estiver marcado. Com casas 1 e 2, toque a casa 1 na primeira passagem e siga pela casa 2 na segunda.'],
+    ],
+    example:{
+      title:'Da pauta às cordas',
+      text:'A melodia abaixo usa três posições. Conte em 4/4 e dê um só ataque no Si ligado. Leia a contagem e depois experimente tocar olhando a pauta.',
+      labels:['Compasso','Nota','Duração e entrada','Posição sugerida'],
+      rows:[['1','Mi','Semínima no tempo 1','4ª corda, casa 2'],['1','Sol','Semínima no tempo 2','3ª corda solta'],['1–2','Si','Mínima no tempo 3 ligada a uma semínima pontuada','2ª corda solta'],['2','Sol','Colcheia no “e” do tempo 2','3ª corda solta'],['2','Mi','Semínima no tempo 3','4ª corda, casa 2'],['2','Pausa','Pausa de semínima no tempo 4','Silencie as cordas']]
+    },
+    widget:'notation',
+    practice:'Conte um compasso de entrada a 60 BPM. Bata palmas nos ataques da partitura, cante as três alturas e toque. Ao trocar de corda, pare a anterior para que só uma nota soe. Em seguida, escreva um compasso de quatro tempos com duas notas e uma pausa.',
+    exercise:'soltas-1',
+    quiz:{question:'Como tocar a mínima ligada a uma semínima pontuada de mesma altura em 4/4?',options:['Faça dois ataques e some as durações.','Faça um ataque e sustente por três tempos e meio.','Faça um ataque e sustente por dois tempos e meio.'],answer:1,why:'A mínima vale dois tempos e a semínima pontuada vale um e meio. A ligadura prolonga o primeiro ataque pelos três tempos e meio.'},
+    sources:[chapter('Pauta e claves','notation-of-notes-clefs-and-ledger-lines'),chapter('Figuras, pausas, pontos e ligaduras','notating-rhythm'),['This is Classical Guitar · Clave e oitava da guitarra','https://www.thisisclassicalguitar.com/theory-clef-arranging/'],['Carnegie Mellon · Sinais de repetição e finais alternativos','https://www.cmu.edu/cfa/music/pdf-documents/academic-documents/music-technology-projects/Formal_Semantics_for_Music_Notation_Control_Flow.pdf#page=17']]
+  },
+  {
     id:'ritmo', icon:'metronome', color:'mint', title:'Pulso, compasso e subdivisão',
     intro:'Conte o riff enquanto toca e mantenha a referência de tempo quando entra uma pausa.',
     sections:[
@@ -42,6 +64,27 @@ export const theoryLessons = [
     exercise:'ritmo-1',
     quiz:{question:'Se o pulso continua no mesmo BPM, o que muda ao passar de colcheias retas para shuffle?',options:['O segundo ataque de cada tempo acontece mais tarde.','O compasso passa a ter três tempos.','O metrônomo precisa dobrar de velocidade.'],answer:0,why:'No modelo em tercinas, o segundo ataque cai a 2/3 do tempo. Nas colcheias retas, ele cai na metade. A duração total do tempo permanece igual.'},
     sources:[chapter('Valores rítmicos e pausas','notating-rhythm'),chapter('Compasso simples','simple-meter-and-time-signatures'),['Berklee Online · Subdivisão em swing e shuffle','https://online.berklee.edu/takenote/country-music-guitar-essentials-chicken-pickin-string-bending-and-more/']]
+  },
+  {
+    id:'compassos', icon:'metronome', color:'mint', title:'Ritmo e compassos',
+    intro:'Reconheça onde começa cada compasso, agrupe subdivisões e pratique entradas fora do tempo forte.',
+    sections:[
+      ['Lendo a fórmula de compasso','O denominador indica a figura usada na contagem escrita: 4 representa a semínima, 8 representa a colcheia. O numerador indica quantas dessas unidades cabem no compasso. Depois, identifique o pulso que o corpo acompanha. Em 3/4, são três pulsos de semínima. Em 6/8, normalmente são dois pulsos de semínima pontuada, cada qual reunindo três colcheias.'],
+      ['Simples e composto','No compasso simples, cada pulso se divide normalmente em duas partes iguais. No composto, divide-se normalmente em três. Em 3/4 e 6/8 cabem seis colcheias, com agrupamentos diferentes. Conte “1 e 2 e 3 e” no 3/4 e “1 la li 2 la li” no 6/8. Marque o pé nos números. Em 9/8 e 12/8, o agrupamento composto mais comum tem três e quatro pulsos, respectivamente.'],
+      ['Acento, contratempo e síncope','Acentuar é destacar uma nota por volume, ataque ou duração. Tocar no “e”, enquanto o pé marca o número, coloca a nota na parte fraca do tempo. Para ouvir uma síncope, ataque no “e” do 2 e sustente sobre o 3 sem repetir o ataque. O pé mantém a contagem enquanto a nota atravessa uma posição que você esperava ouvir marcada.'],
+      ['Anacruse e entradas','Uma anacruse é uma entrada antes do primeiro tempo forte do primeiro compasso completo. Se a melodia começa no “e” do 4, conte o 4 e toque no “e” antes de chegar ao 1. Em grupo, combine a contagem de entrada com quem toca junto para que todos cheguem ao 1 no mesmo momento.'],
+    ],
+    example:{
+      title:'Como agrupar as colcheias',
+      text:'Em cada contagem, os números indicam onde o pé marca o pulso. Ouça o exemplo e tente manter esse movimento enquanto bate palmas nas subdivisões.',
+      labels:['Compasso','Pulsos por compasso','Unidade de pulso','Contagem'],
+      rows:[['2/4','2','Semínima','1 e | 2 e'],['3/4','3','Semínima','1 e | 2 e | 3 e'],['4/4','4','Semínima','1 e | 2 e | 3 e | 4 e'],['6/8','2','Semínima pontuada','1 la li | 2 la li'],['9/8','3','Semínima pontuada','1 la li | 2 la li | 3 la li'],['12/8','4','Semínima pontuada','1 la li | 2 la li | 3 la li | 4 la li']]
+    },
+    widget:'meter',
+    practice:'Toque seis ataques iguais de uma nota grave. Primeiro, agrupe em 2+2+2 e acentue o primeiro ataque de cada par. Depois, agrupe em 3+3 e acentue o primeiro de cada trio. Mantenha a velocidade das colcheias nessa comparação. Em 4/4, pratique também um ataque no “e” do 2 que continue soando pelo tempo 3.',
+    exercise:'ritmo-1',
+    quiz:{question:'Seis colcheias agrupadas em dois pulsos de três correspondem a qual compasso?',options:['3/4','6/8','2/4'],answer:1,why:'O 6/8 costuma ser sentido como dois pulsos de semínima pontuada. No 3/4, as seis colcheias se agrupam em três pulsos de duas.'},
+    sources:[chapter('Compasso simples','simple-meter-and-time-signatures'),['Open Music Theory · Compasso composto','https://pressbooks.nebraska.edu/openmusictheory/chapter/compound-meters-and-time-signatures/'],chapter('Síncope na música popular','rhythm-and-meter-in-pop-music'),chapter('Contagem e anacruse','examples-for-sight-counting-and-sight-singing')]
   },
   {
     id:'intervalos', icon:'target', color:'violet', title:'Intervalos',
@@ -121,6 +164,27 @@ export const theoryLessons = [
     exercise:'esquerda-1',
     quiz:{question:'Qual é a progressão I–V–vi–IV em Sol maior?',options:['G–C–Em–D','G–D–Em–C','G–D–Am–C'],answer:1,why:'Na escala de Sol, os graus 1, 5, 6 e 4 são Sol, Ré, Mi e Dó. O acorde do grau 6 é menor.'},
     sources:[chapter('Números romanos','roman-numerals'),chapter('Tríades','triads'),chapter('Acordes de sétima','seventh-chords')]
+  },
+  {
+    id:'percepcao', icon:'headphone', color:'coral', title:'Percepção auditiva',
+    intro:'Passe do que você ouve para o que consegue cantar, tocar e anotar.',
+    sections:[
+      ['Ouvir, repetir e conferir','Ouça uma frase curta com o instrumento quieto. Cante as notas ou bata palmas no ritmo. Depois tente tocar e compare. Uma gravação própria de dois compassos ajuda a perceber se o erro foi de altura, duração ou entrada. Faça tentativas curtas e escute novamente só o pedaço que ficou impreciso.'],
+      ['Ritmo e silêncio','Marque o pulso com o pé, separe os ataques do clique e tente bater palmas no mesmo padrão. Ao escrever, indique as pausas e quanto cada nota fica soando. Uma nota que continua por dois tempos tem um ataque, enquanto duas semínimas repetidas têm dois.'],
+      ['Intervalos e melodia','Use a primeira nota como referência e escute se a próxima sobe, desce ou repete. Depois estime se o movimento é por grau vizinho ou por salto. Cante a nota de chegada antes de procurar no braço. Para tirar uma melodia de ouvido, faça isso em grupos de duas ou três notas e reconstrua o ritmo numa segunda passagem.'],
+      ['Tônica, acordes e progressões','A tônica é a nota em torno da qual o trecho se organiza. Cante a nota que faria a frase soar concluída e teste essa hipótese no instrumento. Em acordes, experimente escutar o baixo e depois o som do conjunto. O baixo pode mudar por inversão. Quando houver uma referência de tom, compare os acordes pelos graus e cante as fundamentais da sequência antes de montar as cifras.'],
+    ],
+    example:{
+      title:'Da escuta à transcrição',
+      text:'Use o treino abaixo e cante ou toque sua resposta antes de conferir. Nas primeiras rodadas, repita quantas vezes precisar.',
+      labels:['Tipo de escuta','O que perceber','Como conferir'],
+      rows:[['Ritmo','Em qual tempo ou subdivisão começa cada ataque','Reproduza com palmas sobre o clique.'],['Melodia','Direção, repetições e tamanho dos saltos','Cante a frase e toque a partir da nota de referência.'],['Harmonia','Cor do acorde e caminho das fundamentais','Toque as notas do baixo e compare os acordes possíveis.']]
+    },
+    widget:'ear',
+    practice:'Escolha uma gravação com uma linha que você consiga ouvir com clareza. Tire dois compassos. Marque o pulso, cante a primeira frase, encontre a primeira nota e preencha as demais. Toque junto com a gravação e escreva uma versão em cifra, tablatura ou partitura.',
+    exercise:'sinc-1',
+    quiz:{question:'Qual passo ajuda a separar uma dúvida de ritmo de uma dúvida de altura?',options:['Tocar a frase mais rápido.','Mudar o tom antes de ouvir a frase.','Bater palmas no ritmo e cantar as alturas em uma segunda tentativa.'],answer:2,why:'Com as palmas, você isola o momento dos ataques. Ao cantar, pode comparar as alturas sem ter de escolher uma corda e uma casa ao mesmo tempo.'},
+    sources:[['Berklee · Formação em percepção auditiva','https://college.berklee.edu/academics/undergraduate/core-music-curriculum/ear-training-core'],['The Royal Conservatory · Exercícios de percepção','https://www.rcmusic.com/learning/digital-learning/rcm-online-ear-training-rcm-online-sight-reading/ear-training'],fundamentals]
   },
   {
     id:'blues', icon:'eq', color:'coral', title:'Pentatônica, escala blues e 12 compassos',
