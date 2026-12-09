@@ -24,6 +24,43 @@ export const theoryLessons = [
     sources:[['Fender · Afinação padrão','https://www.fender.com/articles/setup/standard-tuning-how-eadgbe-came-to-be'],['Fender · Como ler tablaturas','https://www.fender.com/articles/techniques/how-to-read-tabs'],fundamentals]
   },
   {
+    id:'maos-e-dedos', icon:'hand', color:'violet', title:'Mãos e dedos',
+    intro:'Ajuste a posição das mãos, escolha os dedos para cada nota e pratique o ataque com palheta ou com dedilhado.',
+    sections:[
+      ['Apoio e alcance','Apoie o instrumento de modo que ele fique firme enquanto você muda a mão de posição. Deixe o ombro relaxado e ajuste a altura do braço para tocar com o punho confortável. Para uma nota isolada, experimente apoiar de leve o polegar atrás do braço. A posição do polegar pode mudar quando você troca de acorde ou faz um bend.'],
+      ['Ponta do dedo e pressão','Coloque a ponta do dedo perto do traste que fecha a casa na direção da ponte. Toque a nota e reduza a pressão até surgir trastejo. Aumente de novo só o suficiente para a nota ficar clara. Ao encerrar uma nota presa, alivie a pressão mantendo o dedo em contato com a corda. Encerre uma nota solta com um toque leve da mão que estiver livre.'],
+      ['Digitação da mão do braço','Os números 1, 2, 3 e 4 indicam indicador, médio, anelar e mínimo. Na tablatura, o número da linha indica a casa. Para sentir a diferença, toque as casas 5, 6, 7 e 8 com os dedos 1, 2, 3 e 4. Depois toque um riff curto e escolha a digitação que deixa o próximo dedo perto da próxima nota. Se a distância aumentar, desloque a mão para alcançar com conforto.'],
+      ['Ataque com palheta','Apoie a palheta entre polegar e indicador e exponha só a ponta necessária para passar pela corda. Toque quatro notas com movimentos pequenos, alternando para baixo e para cima. Ao trocar de corda depois de três ataques, o quarto começa para cima. Repita com drive no mesmo andamento e escute a corda que acabou de deixar.'],
+      ['Dedilhado com P–I–M–A','Na mão que ataca, P é polegar, I é indicador, M é médio e A é anelar. Um arpejo é um acorde tocado uma nota por vez. No exemplo abaixo, o polegar toca o baixo e os outros dedos tocam as cordas agudas. Ouça cada ataque e ajuste a força do polegar se o baixo encobrir as notas agudas.'],
+      ['Baixo alternado e corte do som','Quando o arpejo estiver no pulso, alterne o baixo de Lá menor entre a 5ª corda solta e a 4ª corda na casa 2. Mantenha I–M–A nas cordas 3–2–1. Experimente sustentar as notas ao longo do compasso e cortar todas juntas no clique seguinte. Essa escolha também serve para uma pausa de riff ou para preparar a troca de acorde.']
+    ],
+    example:{
+      title:'Lá menor com P–I–M–A',
+      text:'Monte Lá menor com o médio na 4ª corda, casa 2, o anelar na 3ª, casa 2, e o indicador na 2ª, casa 1. Toque uma nota por clique a 60 BPM.',
+      labels:['Tempo','Corda e casa','Dedo de ataque','Som'],
+      rows:[
+        ['1','5ª corda solta','P · polegar','Lá'],
+        ['2','3ª corda, casa 2','I · indicador','Lá'],
+        ['3','2ª corda, casa 1','M · médio','Dó'],
+        ['4','1ª corda solta','A · anelar','Mi']
+      ]
+    },
+    widget:'fingering',
+    practice:'Faça três voltas de um dos exercícios. Depois aplique a mesma técnica a dois compassos de uma música do seu repertório. Compare quanto cada nota dura e ouça a transição para a próxima corda.',
+    exercise:'digitacao-1',
+    exerciseLabel:'Praticar digitação',
+    relatedExercises:[['palhetada-1','Praticar palhetada'],['dedilhado-1','Praticar dedilhado']],
+    quiz:{question:'Depois de P–I–M–A em Lá menor, como você pode parar as quatro notas juntas?',options:['Aliviar a pressão e tocar de leve também nas cordas soltas.','Apertar com mais força e deixar as cordas soltas vibrarem.','Repetir o ataque da 5ª corda no clique da pausa.'],answer:0,why:'As cordas pressionadas e as cordas soltas precisam parar no mesmo pulso. O toque leve interrompe a vibração das soltas.'},
+    sources:[
+      ['This is Classical Guitar · Nomes dos dedos','https://www.thisisclassicalguitar.com/finger-names-for-classical-guitar/'],
+      ['This is Classical Guitar · Posição dos dedos da mão do braço','https://www.thisisclassicalguitar.com/alignment-exercises-left-hand/'],
+      ['Gibson · Pressão e posição da mão do braço','https://www.gibson.com/en-gb/blogs/gibson-gazette/video-beginner-hints-and-tips-on-fretting-when-playing-guitar'],
+      ['Fender · Como segurar a palheta','https://www.fender.com/articles/techniques/get-a-grip-how-to-hold-a-pick'],
+      ['Fender · Palhetada alternada','https://www.fender.com/articles/techniques/how-to-guitar-solo'],
+      ['Berklee Online · Fundamentos do dedilhado','https://online.berklee.edu/takenote/acoustic-guitar-techniques-to-move-past-beginner-level/']
+    ]
+  },
+  {
     id:'leitura', icon:'book', color:'violet', title:'Leitura musical',
     intro:'Leia altura e duração na partitura e encontre no braço as notas que você viu no papel.',
     sections:[

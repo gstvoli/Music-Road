@@ -111,7 +111,8 @@ export function theoryView(id) {
           <div class="theory-example-heading">${icon('target')}<h3>Pratique no instrumento</h3></div>
           <p>${lesson.practice}</p>
           <div class="theory-audio-actions">
-            <button type="button" class="button button-primary" data-action="exercise" data-id="${lesson.exercise}">${icon('guitar')} Abrir exercício da trilha</button>
+            <button type="button" class="button button-primary" data-action="exercise" data-id="${lesson.exercise}">${icon('guitar')} ${lesson.exerciseLabel ?? 'Abrir exercício da trilha'}</button>
+            ${(lesson.relatedExercises ?? []).map(([id,label]) => `<button type="button" class="button button-secondary" data-action="exercise" data-id="${id}">${label}</button>`).join('')}
             ${lesson.repertoire ? '<a class="button button-secondary" href="#repertorio">Abrir repertório</a>' : ''}
           </div>
         </section>
