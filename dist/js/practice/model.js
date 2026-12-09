@@ -7,7 +7,8 @@ export const songKey = (id, part = 'whole') => `song:${id}:${part}`;
 export const exerciseFor = key => key?.startsWith('exercise:') ? exerciseById[key.split(':')[1]] : undefined;
 export const control = attempt => attempt.noise <= 1;
 export const completedExercise = (exercise, attempts) => attempts.some(attempt =>
-  attempt.target === exerciseKey(exercise.id) && attempt.tone === 'drive' && attempt.goalMet && control(attempt));
+  attempt.target === exerciseKey(exercise.id) &&
+  (exercise.requiresDrive === false || attempt.tone === 'drive') && attempt.goalMet && control(attempt));
 
 export function recommendedExercise(attempts) {
   const uncompleted = exercises.find(exercise => !completedExercise(exercise, attempts));
