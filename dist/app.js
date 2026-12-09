@@ -1,5 +1,6 @@
 import { exercises, phases, techniques, noiseLevels, difficulties, tones } from './data.js';
 import { icon } from './icons.js';
+import { theoryView, bindTheory, stopTheoryAudio } from './theory.js';
 import {
   exerciseById, techniqueById, exerciseKey, songKey, exerciseFor, control,
   completedExercise, recommendedExercise, targets, getTarget, getPart,
@@ -25,6 +26,7 @@ try {
 const pages = [
   ['painel','Painel','home'],
   ['trilha','Trilha de prática','guitar'],
+  ['teoria','Teoria musical','book'],
   ['repertorio','Repertório','music'],
   ['historico','Histórico','history'],
   ['comparar','Comparar tentativas','compare'],
@@ -358,8 +360,12 @@ function progressView() {
     </section>`;
 }
 
-const views = {painel:dashboard,trilha:pathway,repertorio:repertoire,historico:history,comparar:comparisonPage,progresso:progressView};
-const currentPage = () => Object.hasOwn(views, location.hash.slice(1)) ? location.hash.slice(1) : 'painel';
+const views = {painel:dashboard,trilha:pathway,teoria:theoryView,repertorio:repertoire,historico:history,comparar:comparisonPage,progresso:progressView};
+const currentPage = () => {
+  const route = location.hash.slice(1);
+  if (route.startsWith('teoria/')) return 'teoria';
+  return Object.hasOwn(views, route) ? route : 'painel';
+};
 
 function render({focus = false} = {}) {
   const page = currentPage();
@@ -367,7 +373,10 @@ function render({focus = false} = {}) {
   document.querySelector('#nav').innerHTML = `<p class="nav-label">PRÁTICA</p>${pages.map(([id,label,symbol]) => `
     <a class="nav-link" href="#${id}" ${id === page ? 'aria-current="page"' : ''} title="${label}" aria-label="${label}">${icon(symbol)}<span>${label}</span></a>`
   ).join('')}`;
-  main.innerHTML = views[page]();
+  const lessonId = page === 'teoria' ? location.hash.split('/')[1] : undefined;
+  stopTheoryAudio();
+  main.innerHTML = views[page](lessonId);
+  if (page === 'teoria') bindTheory(main,lessonId);
   if (focus) {
     main.focus({preventScroll:true});
     window.scrollTo(0,0);

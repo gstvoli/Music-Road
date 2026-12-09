@@ -1,0 +1,245 @@
+import { theoryLessons } from './theory-content.js';
+import { icon } from './icons.js';
+
+const strings = [
+  ['6ª corda · Mi grave',40], ['5ª corda · Lá',45], ['4ª corda · Ré',50],
+  ['3ª corda · Sol',55], ['2ª corda · Si',59], ['1ª corda · Mi agudo',64]
+];
+const pitchNames = ['Dó','Dó♯/Ré♭','Ré','Ré♯/Mi♭','Mi','Fá','Fá♯/Sol♭','Sol','Sol♯/Lá♭','Lá','Lá♯/Si♭','Si'];
+const letterNames = ['C','C♯/D♭','D','D♯/E♭','E','F','F♯/G♭','G','G♯/A♭','A','A♯/B♭','B'];
+const theoryHref = id => `#teoria/${id}`;
+
+function fretCells(string) {
+  return Array.from({length:13}, (_,fret) => {
+    const midi = string + fret;
+    const pitch = midi % 12;
+    const description = `${pitchNames[pitch]}, oitava ${Math.floor(midi / 12) - 1}`;
+    return `<button type="button" class="theory-fret ${fret === 0 || fret === 12 ? 'theory-octave' : ''}" data-midi="${midi}" aria-label="Ouvir ${description}, ${fret ? 'casa ' + fret : 'corda solta'}">
+      <span>${fret || 'Solta'}</span><strong>${letterNames[pitch]}</strong>
+    </button>`;
+  }).join('');
+}
+
+const widgets = {
+  fretboard:() => `
+    <div class="card theory-interactive" data-theory-widget="fretboard">
+      <div class="theory-example-heading">${icon('strings')}<h3>Explore as casas</h3></div>
+      <p>Escolha a corda e pressione uma casa para ouvir a nota de referência. Compare as casas solta e 12.</p>
+      <label class="field theory-string">Corda
+        <select id="theory-string">${strings.map(([label,midi]) => `<option value="${midi}">${label}</option>`).join('')}</select>
+      </label>
+      <div class="theory-frets" id="theory-frets">${fretCells(strings[0][1])}</div>
+      <p class="theory-feedback" role="status" id="fret-feedback"></p>
+    </div>`,
+  rhythm:() => `
+    <div class="card theory-interactive" data-theory-widget="rhythm">
+      <div class="theory-example-heading">${icon('headphone')}<h3>Ouça a diferença</h3></div>
+      <p>As duas demonstrações têm dois compassos a 60 BPM. O clique grave marca o pulso. O agudo marca o segundo ataque.</p>
+      <div class="theory-audio-actions">
+        <button type="button" class="button button-secondary" data-theory-rhythm="straight">${icon('play')} Colcheias retas</button>
+        <button type="button" class="button button-secondary" data-theory-rhythm="shuffle">${icon('play')} Shuffle</button>
+        <button type="button" class="button button-ghost" data-theory-stop disabled>Parar áudio</button>
+      </div>
+      <p class="theory-feedback" role="status" id="rhythm-feedback"></p>
+    </div>`
+};
+
+function renderExample(example) {
+  return `<div class="card theory-example">
+    <div class="theory-example-heading">${icon('guitar')}<h3 id="theory-example-title">${example.title}</h3></div>
+    <p>${example.text}</p>
+    <div class="theory-table-wrap" role="region" aria-labelledby="theory-example-title" tabindex="0">
+      <table class="theory-table" aria-labelledby="theory-example-title">
+        <thead><tr>${example.labels.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
+        <tbody>${example.rows.map(([label,...cells]) => `<tr><th scope="row">${label}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderQuiz(quiz) {
+  return `<form class="card theory-quiz" id="theory-quiz">
+    <fieldset>
+      <legend>Confira o que aprendeu</legend>
+      <p>${quiz.question}</p>
+      <div class="theory-answers">${quiz.options.map((label,index) =>
+        `<label><input type="radio" name="answer" value="${index}" required> <span>${label}</span></label>`).join('')}</div>
+    </fieldset>
+    <button type="submit" class="button button-secondary">Conferir resposta</button>
+    <p class="theory-feedback" role="status" id="quiz-feedback"></p>
+  </form>`;
+}
+
+function resolveLesson(id) {
+  return theoryLessons.find(lesson => lesson.id === id) ?? theoryLessons[0];
+}
+
+export function theoryView(id) {
+  const lesson = resolveLesson(id);
+  const position = theoryLessons.indexOf(lesson);
+  const next = theoryLessons[position + 1];
+  const previous = theoryLessons[position - 1];
+  return `
+    <div class="page-header">
+      <div><h1>Teoria musical</h1><p class="description">Do braço da guitarra à estrutura de uma música, com exemplos de rock e blues.</p></div>
+    </div>
+    <div class="theory-layout">
+      <nav class="card theory-index" aria-label="Tópicos de teoria musical">
+        <h2>Tópicos</h2>
+        <ol>${theoryLessons.map((item,index) => `<li>
+          <a href="${theoryHref(item.id)}" ${item === lesson ? 'aria-current="page"' : ''}>
+            <span aria-hidden="true">${String(index + 1).padStart(2,'0')}</span>${item.title}
+          </a>
+        </li>`).join('')}</ol>
+      </nav>
+      <article class="theory-lesson" aria-labelledby="theory-lesson-title">
+        <header class="card theory-lesson-header">
+          <span class="tile-icon ${lesson.color}">${icon(lesson.icon)}</span>
+          <div><p class="eyebrow">Tópico ${position + 1} de ${theoryLessons.length}</p>
+            <h2 id="theory-lesson-title" tabindex="-1">${lesson.title}</h2>
+            <p>${lesson.intro}</p>
+          </div>
+        </header>
+        <div class="card theory-explanation">
+          ${lesson.sections.map(([heading,text]) => `<section><h3>${heading}</h3><p>${text}</p></section>`).join('')}
+        </div>
+        ${renderExample(lesson.example)}
+        ${widgets[lesson.widget]?.() ?? ''}
+        <section class="card theory-practice">
+          <div class="theory-example-heading">${icon('target')}<h3>Pratique na guitarra</h3></div>
+          <p>${lesson.practice}</p>
+          <div class="theory-audio-actions">
+            <button type="button" class="button button-primary" data-action="exercise" data-id="${lesson.exercise}">${icon('guitar')} Abrir exercício da trilha</button>
+            ${lesson.repertoire ? '<a class="button button-secondary" href="#repertorio">Abrir repertório</a>' : ''}
+          </div>
+        </section>
+        ${renderQuiz(lesson.quiz)}
+        <section class="theory-sources" aria-label="Fontes deste tópico">
+          <h3>Fontes deste tópico</h3>
+          <ul>${lesson.sources.map(([name,url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a></li>`).join('')}</ul>
+        </section>
+        <nav class="theory-pagination" aria-label="Navegar entre tópicos">
+          ${previous ? `<a class="button button-secondary" href="${theoryHref(previous.id)}">Tópico anterior</a>` : ''}
+          ${next ? `<a class="button button-primary" href="${theoryHref(next.id)}">Próximo tópico</a>` : ''}
+        </nav>
+      </article>
+    </div>`;
+}
+
+let audioContext;
+let playback;
+let playbackVersion = 0;
+
+export function stopTheoryAudio() {
+  playbackVersion++;
+  if (!playback) return;
+  playback.output.disconnect();
+  clearTimeout(playback.finished);
+  playback = undefined;
+}
+
+async function startAudio() {
+  stopTheoryAudio();
+  const version = playbackVersion;
+  audioContext ??= new AudioContext();
+  if (audioContext.state !== 'running') await audioContext.resume();
+  if (version !== playbackVersion) return;
+  const output = audioContext.createGain();
+  output.connect(audioContext.destination);
+  playback = {output};
+  return playback;
+}
+
+function playTone(output, time, frequency, duration, level, type) {
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.type = type;
+  oscillator.frequency.value = frequency;
+  gain.gain.setValueAtTime(.001,time);
+  gain.gain.exponentialRampToValueAtTime(level,time + .008);
+  gain.gain.exponentialRampToValueAtTime(.001,time + duration);
+  oscillator.connect(gain).connect(output);
+  oscillator.start(time);
+  oscillator.stop(time + duration);
+}
+
+async function playNote(midi, feedback) {
+  const audio = await startAudio();
+  if (!audio || !feedback.isConnected) return;
+  const frequency = 440 * 2 ** ((midi - 69) / 12);
+  playTone(audio.output,audioContext.currentTime + .02,frequency,.65,.17,'triangle');
+  feedback.textContent = `${pitchNames[midi % 12]} · oitava ${Math.floor(midi / 12) - 1}`;
+  audio.finished = setTimeout(stopTheoryAudio,750);
+}
+
+async function playRhythm(mode, feedback, stopButton) {
+  const audio = await startAudio();
+  if (!audio || !feedback.isConnected) return;
+  const shuffled = mode === 'shuffle';
+  const start = audioContext.currentTime + .08;
+  const subdivision = shuffled ? 2 / 3 : .5;
+  for (let beat = 0; beat < 8; beat++) {
+    playTone(audio.output,start + beat,beat % 4 === 0 ? 420 : 300,.11,.18,'triangle');
+    playTone(audio.output,start + beat + subdivision,750,.09,.12,'sine');
+  }
+  stopButton.disabled = false;
+  feedback.textContent = `Tocando ${shuffled ? 'shuffle' : 'colcheias retas'} a 60 BPM.`;
+  audio.finished = setTimeout(() => {
+    stopTheoryAudio();
+    stopButton.disabled = true;
+    feedback.textContent = 'Demonstração concluída.';
+  },8100);
+}
+
+export function bindTheory(root, id) {
+  const lesson = resolveLesson(id);
+  const form = root.querySelector('#theory-quiz');
+  const result = root.querySelector('#quiz-feedback');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const choice = Number(new FormData(form).get('answer'));
+    const correct = choice === lesson.quiz.answer;
+    result.dataset.correct = String(correct);
+    result.textContent = `${correct ? 'Correto.' : 'Revise a resposta.'} ${lesson.quiz.why}`;
+  });
+  form.addEventListener('change', () => {
+    result.textContent = '';
+    delete result.dataset.correct;
+  });
+
+  const fretboard = root.querySelector('[data-theory-widget="fretboard"]');
+  if (fretboard) {
+    const frets = fretboard.querySelector('#theory-frets');
+    const feedback = fretboard.querySelector('#fret-feedback');
+    fretboard.querySelector('select').addEventListener('change', event => {
+      stopTheoryAudio();
+      feedback.textContent = '';
+      frets.innerHTML = fretCells(Number(event.target.value));
+    });
+    frets.addEventListener('click', event => {
+      const note = event.target.closest('[data-midi]');
+      if (note) void playNote(Number(note.dataset.midi),feedback).catch(() => {
+        feedback.textContent = 'O navegador não conseguiu reproduzir a nota.';
+      });
+    });
+  }
+
+  const rhythm = root.querySelector('[data-theory-widget="rhythm"]');
+  if (rhythm) {
+    const feedback = rhythm.querySelector('#rhythm-feedback');
+    const stop = rhythm.querySelector('[data-theory-stop]');
+    rhythm.addEventListener('click', event => {
+      const control = event.target.closest('button');
+      if (control === stop) {
+        stopTheoryAudio();
+        stop.disabled = true;
+        feedback.textContent = 'Áudio interrompido.';
+      } else if (control?.dataset.theoryRhythm) {
+        void playRhythm(control.dataset.theoryRhythm,feedback,stop).catch(() => {
+          stop.disabled = true;
+          feedback.textContent = 'O navegador não conseguiu reproduzir o exemplo.';
+        });
+      }
+    });
+  }
+}
