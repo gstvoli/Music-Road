@@ -127,7 +127,7 @@ function dashboard() {
         <div class="hero-meta">
           <span>${icon('clock')} ${suggested.minutes} min</span>
           <span>${icon('metronome')} ${suggested.bpm} BPM</span>
-          <span>${icon('eq')} Limpo e drive</span>
+          <span>${icon('eq')} ${suggested.requiresDrive === false ? 'Som limpo' : 'Limpo e drive'}</span>
         </div>
         <div class="hero-actions">
           ${btn('Iniciar exercício','new-session',{symbol:'play',variant:'primary',attr:attrTarget(exerciseKey(suggested.id))})}
@@ -171,7 +171,7 @@ function dashboard() {
 function pathway() {
   const recommended = recommendedExercise(state.attempts);
   return `
-    ${pageHeading('Trilha de prática','Avance em três etapas. Faça cada exercício com som limpo e repita com drive no mesmo BPM.')}
+    ${pageHeading('Trilha de prática','Avance em três etapas. Comece com som limpo e use drive quando o exercício pedir a comparação.')}
     <div class="filters" aria-label="Filtrar etapas">
       ${[['all','Todas as etapas'],...phases.map(phase => [phase.id,phase.name])].map(([id,label]) =>
         `<button type="button" class="filter" data-action="phase" data-id="${id}" aria-pressed="${id === phaseFilter}">${esc(label)}</button>`).join('')}
@@ -422,7 +422,7 @@ function exerciseModal(id) {
     <p>${esc(exercise.description)}</p>
     <div class="tags">${tag(techniqueById[exercise.technique].short,'coral')}${tag(`${exercise.minutes} min`)}${tag(`${exercise.bpm} BPM`)}</div>
     <ol class="steps">${exercise.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
-    <div class="insight"><strong>Critério de avanço</strong><br>${esc(exercise.criterion)} Marque a meta cumprida ao registrar a tentativa com drive e ruído controlado ou leve.</div>
+    <div class="insight"><strong>Critério de avanço</strong><br>${esc(exercise.criterion)} Marque a meta cumprida quando o ruído estiver controlado ou leve${exercise.requiresDrive === false ? '' : ' em uma tentativa com drive'}.</div>
     <div class="dialog-actions">${btn('Iniciar exercício','new-session',{symbol:'play',variant:'primary',attr:attrTarget(exerciseKey(id))})}</div>
   </div>`);
 }
@@ -480,13 +480,17 @@ function attemptModal(id) {
   </div>`);
 }
 
+function suggestedTone(key, previous) {
+  return exerciseFor(key)?.requiresDrive === false || previous?.tone !== 'limpo' ? 'limpo' : 'drive';
+}
+
 function sessionModal(key, attemptId = '') {
   const attempt = state.attempts.find(entry => entry.id === attemptId);
   const targetKey = attempt?.target ?? key ?? exerciseKey(recommendedExercise(state.attempts).id);
   const target = getTarget(state.songs,targetKey);
   if (!target) return;
   const previous = sortAttempts(state.attempts.filter(entry => entry.target === targetKey))[0];
-  const tone = attempt?.tone ?? (previous?.tone === 'limpo' ? 'drive' : 'limpo');
+  const tone = attempt?.tone ?? suggestedTone(targetKey,previous);
   modal(attempt ? 'Editar sessão' : 'Nova sessão',`<form class="dialog-body" data-form="session" data-id="${attemptId}">
     ${select('Exercício ou trecho','target',targetOptions(targetKey))}
     <div class="session-panel" id="session-guide"></div>
@@ -526,7 +530,7 @@ function refreshSessionTarget(form, updateFields) {
   const previous = sortAttempts(state.attempts.filter(attempt => attempt.target === key))[0];
   if (updateFields) {
     form.elements.bpm.value = previous?.bpm ?? target.bpm ?? 60;
-    form.elements.tone.value = previous?.tone === 'limpo' ? 'drive' : 'limpo';
+    form.elements.tone.value = suggestedTone(key,previous);
     form.elements.technique.value = target.technique ?? '';
     form.elements.goal.value = target.goal ?? '';
     form.elements.goalMet.checked = false;
