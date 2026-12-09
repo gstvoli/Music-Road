@@ -40,6 +40,18 @@ export const labWidgets = {
       <div data-meter-counts></div>
       ${audioControls('Ouvir dois compassos')}
     </div>`,
+  fingering:() => `
+    <div class="card theory-interactive" data-theory-lab="fingering">
+      ${heading('Ouça o final do arpejo','headphone')}
+      <p>Os quatro ataques estão no pulso a 60 BPM. Compare as notas que continuam soando com o corte conjunto no quinto clique.</p>
+      <label class="field theory-string">Final do arpejo
+        <select>
+          <option value="sustain">Deixar soar</option>
+          <option value="mute">Abafar no quinto clique</option>
+        </select>
+      </label>
+      ${audioControls('Ouvir arpejo')}
+    </div>`,
   ear:() => `
     <div class="card theory-interactive" data-theory-lab="ear">
       ${heading('Treino de ouvido','headphone')}
@@ -145,6 +157,13 @@ function meterExample(meter) {
   return {events,duration:beats * 2};
 }
 
+function arpeggioExample(mute) {
+  const end = mute ? 4 : 5.9;
+  const arpeggio = [45,57,60,64].map((midi,beat) => noteEvent(beat,midi,end - beat,.19,'triangle'));
+  const clicks = Array.from({length:6},(_,beat) => noteEvent(beat,beat === 0 || beat === 4 ? 77 : 82,.08,.09,'sine'));
+  return {events:[...arpeggio,...clicks],duration:6};
+}
+
 function bindPlayer(lab, sound, play, stop) {
   const playButton = lab.querySelector('[data-lab-play]');
   const stopButton = lab.querySelector('[data-lab-stop]');
@@ -242,5 +261,9 @@ export function bindTheoryLab(root, play, stop) {
     bindMeter(lab,play,stop);
   } else if (kind === 'ear') {
     bindEar(lab,play,stop);
+  } else if (kind === 'fingering') {
+    const ending = lab.querySelector('select');
+    const reset = bindPlayer(lab,() => arpeggioExample(ending.value === 'mute'),play,stop);
+    ending.addEventListener('change',() => reset());
   }
 }
