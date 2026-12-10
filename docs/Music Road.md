@@ -6,16 +6,16 @@ O Music Road ajuda a sair de riffs e trechos isolados para tocar músicas inteir
 
 | Nota | Quando consultar |
 | --- | --- |
-| [[MR - Arquitetura\|Arquitetura]] | Para encontrar o código que abre cada tela e entender o que é compartilhado entre elas |
-| [[MR - Dependencias\|Mapa de dependências]] | Antes de alterar um módulo, para descobrir o que consome seus dados e quais fluxos retestar |
-| [[MR - Dados locais\|Dados locais]] | Ao mexer em armazenamento, identificadores, tentativas, repertório ou compatibilidade |
-| [[MR - Treino e progresso\|Treino e progresso]] | Ao mudar exercícios, recomendações, metas, critérios de ruído ou comparação |
-| [[MR - Teoria e audio\|Teoria e áudio]] | Ao editar lições, leitura musical, percepção, dedilhado ou gravações do braço |
-| [[MR - Afinador\|Afinador]] | Ao mexer em microfone, detecção de frequência, cordas-alvo ou perfis |
-| [[MR - Repertorio e midia\|Repertório e mídia]] | Ao mudar músicas, trechos, cifras, tablaturas ou loops de prática |
-| [[MR - Ambientes e publicacao\|Ambientes e publicação]] | Para distinguir a versão principal, a prévia e o que está no GitHub |
-| [[MR - Padrao de mudancas\|Padrão de mudanças]] | Antes de começar um ajuste e na hora de documentar, verificar e fazer o commit |
-| [[MR - Historico\|Histórico de mudanças]] | Para descobrir quando uma mudança entrou e quais partes ela afetou |
+| [Arquitetura](MR%20-%20Arquitetura.md) | Para encontrar o código que abre cada tela e entender o que é compartilhado entre elas |
+| [Mapa de dependências](MR%20-%20Dependencias.md) | Antes de alterar um módulo, para descobrir o que consome seus dados e quais fluxos retestar |
+| [Dados locais](MR%20-%20Dados%20locais.md) | Ao mexer em armazenamento, identificadores, tentativas, repertório ou compatibilidade |
+| [Treino e progresso](MR%20-%20Treino%20e%20progresso.md) | Ao mudar exercícios, recomendações, metas, critérios de ruído ou comparação |
+| [Teoria e áudio](MR%20-%20Teoria%20e%20audio.md) | Ao editar lições, leitura musical, percepção, dedilhado ou gravações do braço |
+| [Afinador](MR%20-%20Afinador.md) | Ao mexer em microfone, detecção de frequência, cordas-alvo ou perfis |
+| [Repertório e mídia](MR%20-%20Repertorio%20e%20midia.md) | Ao mudar músicas, trechos, cifras, tablaturas ou loops de prática |
+| [Ambientes e publicação](MR%20-%20Ambientes%20e%20publicacao.md) | Para distinguir a versão principal, a prévia e o que está no GitHub |
+| [Padrão de mudanças](MR%20-%20Padrao%20de%20mudancas.md) | Antes de começar um ajuste e na hora de documentar, verificar e fazer o commit |
+| [Histórico de mudanças](MR%20-%20Historico.md) | Para descobrir quando uma mudança entrou e quais partes ela afetou |
 
 As notas versionadas ficam em `docs/` do repositório. No Obsidian, abra esta nota e navegue pelos links. Para localizar os consumidores de um componente, consulte o mapa de dependências e o painel **Backlinks**.
 
