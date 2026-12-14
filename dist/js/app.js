@@ -1,5 +1,6 @@
 import { exercises, phases, techniques, noiseLevels, difficulties, tones } from './practice/data.js';
 import { icon } from './icons.js';
+import { openTutorial, syncTutorial } from './tutorial.js';
 import { theoryView, bindTheory, stopTheoryAudio } from './theory/view.js';
 import { tunerView, bindTuner, stopTuner } from './tuner/view.js';
 import {
@@ -117,7 +118,8 @@ function dashboard() {
   ];
   return `
     ${pageHeading('Painel de prática','Controle o ruído e conecte seus trechos até tocar a música inteira.',
-      `<span class="date-stamp">${icon('calendar')}${esc(todayLong())}</span>`)}
+      `<div class="panel-tools"><span class="date-stamp">${icon('calendar')}${esc(todayLong())}</span>
+        ${btn('Ver tutorial','tutorial',{symbol:'book',small:true})}</div>`)}
     <article class="hero">
       <img class="hero-image" src="assets/guitarra.webp" alt="" fetchpriority="high">
       <div class="hero-content">
@@ -385,6 +387,7 @@ function render({focus = false} = {}) {
     main.focus({preventScroll:true});
     window.scrollTo(0,0);
   }
+  syncTutorial(page);
 }
 function go(page) {
   if (currentPage() === page) render({focus:true});
@@ -730,6 +733,7 @@ document.addEventListener('click',event => {
   if (!button) return;
   const {action,id,target,song} = button.dataset;
   switch (action) {
+    case 'tutorial': openTutorial(); break;
     case 'new-session': sessionModal(target); break;
     case 'exercise': exerciseModal(id); break;
     case 'song': songModal(id); break;

@@ -7,6 +7,7 @@ O site usa HTML, CSS e módulos JavaScript rodando no navegador. `dist/` contém
 | Caminho | Responsabilidade |
 | --- | --- |
 | `dist/js/app.js` | Navegação, montagem das telas, eventos dos formulários, persistência e atualização da interface |
+| `dist/js/tutorial.js` e `dist/styles/tutorial.css` | Tutorial de dez passos do painel. Destaca os controles reais em um diálogo modal, acompanha a rolagem do menu no celular e pode ser reaberto por **Ver tutorial**. |
 | `dist/js/practice/data.js` e `model.js` | Catálogo de exercícios, chaves de prática, critérios de progresso e recomendações. [[MR - Treino e progresso]] |
 | `dist/js/theory/` | Lições, exemplos interativos, reprodução de áudio e exercícios de percepção. [[MR - Teoria e audio]] |
 | `dist/js/tuner/` | Interface do afinador e detecção de frequência. A prévia adiciona perfis. [[MR - Afinador]] |

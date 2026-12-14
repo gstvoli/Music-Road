@@ -2,6 +2,13 @@
 
 [[Music Road|Índice]] · [[MR - Padrao de mudancas|Modelo de entrada]] · [[MR - Ambientes e publicacao|Ambientes e publicação]]
 
+### 2026-12-14 — tutorial de apresentação do painel
+
+- **Mudança** — Adicionado ao código da versão principal um guia para a primeira visita ao painel. Cada um dos dez passos destaca um controle e explica seu uso. É possível avançar, pular e rever o guia pelo painel.
+- **Dependências e impacto** — `tutorial.js` acompanha os controles renderizados por `app.js`, inclusive o menu horizontal no celular. A preferência de exibição fica separada das músicas e tentativas. [[MR - Arquitetura]] · [[MR - Dependencias]] · [[MR - Dados locais]]
+- **Verificação** — Em Edge local, os dez destaques ficaram visíveis e separados do cartão em cinco tamanhos de tela, de 320 a 1366 px de largura. Conclusão, reabertura, saída por botão e teclado, retorno ao formulário de sessão, link direto para teoria e abertura manual com armazenamento bloqueado funcionaram. Os registros anteriores foram preservados.
+- **Referência** — `feat(painel): adicionar tutorial guiado`. Verificação local, sem publicação.
+
 ### 2026-12-10 — documentação do projeto e regras de manutenção
 
 - **Mudança** — Criadas notas em Markdown com links para arquitetura, dados, treino, teoria, afinador, repertório, ambientes, dependências e histórico. As regras para alterações futuras ficam em `AGENTS.md` e no [[MR - Padrao de mudancas|padrão de mudanças]].

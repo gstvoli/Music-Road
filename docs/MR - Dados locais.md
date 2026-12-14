@@ -4,6 +4,8 @@
 
 `dist/js/app.js` carrega e salva o estado JSON em `localStorage`. A versão principal usa `estacao-do-drive-v1` e a prévia usa `music-road-teste-cifras-v1`. Cada origem e perfil do navegador tem seu armazenamento. Trocar o navegador ou abrir a prévia significa usar outro conjunto de dados.
 
+O tutorial usa uma chave separada, `music-road-tutorial-v1`. Ao concluir, pular ou pressionar `Esc`, o valor `visto` desativa a abertura automática nas próximas visitas ao painel. O botão **Ver tutorial** permanece disponível. Se a leitura estiver bloqueada, a abertura é manual. Nenhum registro de treino precisa ser migrado.
+
 | Dado | Significado | Consumidores |
 | --- | --- | --- |
 | `songs[].id` e `parts[].id` | Identificadores da música e de seus trechos | Repertório, registros, comparação, progresso e rota de prática da prévia |
