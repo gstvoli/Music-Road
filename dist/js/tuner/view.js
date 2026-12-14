@@ -1,4 +1,5 @@
 import { icon } from '../icons.js';
+import { guitarNoteUrl } from '../guitar.js';
 import { createPitchDetector, describePitch, noteForMidi, standardStrings } from './pitch.js';
 
 const hzFormat = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
@@ -55,7 +56,7 @@ export function tunerView() {
           <li>Toque uma corda solta por vez. Com guitarra elétrica, use som limpo.</li>
           <li>Ajuste a tarraxa até o indicador ficar perto de zero e mostrar <strong>Afinado</strong>.</li>
         </ol>
-        <p>Escolha uma corda para fixar sua nota de referência. Com o microfone parado, você também pode ouvi-la pelo botão <strong>Ouvir referência</strong>.</p>
+        <p>Escolha uma corda e, com o microfone parado, use <strong>Ouvir referência</strong> para ouvir essa corda solta em um violão de nylon.</p>
         <p>O áudio é analisado neste navegador, sem gravação ou envio.</p>
       </aside>
     </div>`;
@@ -106,7 +107,7 @@ export function bindTuner(root) {
   const measured = view.querySelector('[data-tuner-frequency]');
   const scale = view.querySelector('[data-tuner-scale]');
   const result = view.querySelector('[data-tuner-result]');
-  const Audio = window.AudioContext ?? window.webkitAudioContext;
+  const AudioContext = window.AudioContext ?? window.webkitAudioContext;
   const embedded = window.self !== window.top;
   const targetMidi = () => select.value === 'auto' ? null : Number(select.value);
   let capture;
@@ -153,9 +154,11 @@ export function bindTuner(root) {
   }
 
   function clearReference() {
-    const previous = reference;
+    if (!reference) return;
+    reference.onended = null;
+    reference.onerror = null;
+    reference.pause();
     reference = undefined;
-    if (previous) closeContext(previous);
   }
 
   function stopCapture(message) {
@@ -200,7 +203,7 @@ export function bindTuner(root) {
 
   async function startCapture() {
     if (capture) return;
-    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !Audio) {
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !AudioContext) {
       status.textContent = 'O microfone precisa de um navegador compatível e de uma página em HTTPS ou localhost.';
       openLink.hidden = !embedded;
       return;
@@ -217,7 +220,7 @@ export function bindTuner(root) {
     clearReference();
     let session;
     try {
-      session = {context:new Audio()};
+      session = {context:new AudioContext()};
       capture = session;
       setControls();
       openLink.hidden = true;
@@ -254,40 +257,27 @@ export function bindTuner(root) {
   }
 
   async function playReference() {
-    if (capture || reference || targetMidi() == null) return;
-    let context;
-    const target = noteForMidi(targetMidi());
-    try {
-      if (!Audio) throw new Error('Web Audio indisponível');
-      context = new Audio();
-      reference = context;
-      setControls();
-      await context.resume();
-      if (reference !== context) return;
-
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      const now = context.currentTime;
-      oscillator.type = 'triangle';
-      oscillator.frequency.setValueAtTime(target.frequency, now);
-      gain.gain.setValueAtTime(.001, now);
-      gain.gain.exponentialRampToValueAtTime(.16, now + .03);
-      gain.gain.exponentialRampToValueAtTime(.001, now + 1.8);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.onended = () => {
-        if (reference !== context) return;
-        clearReference();
-        setControls();
-        status.textContent = `Referência ${target.name} concluída.`;
-      };
-      oscillator.start(now);
-      oscillator.stop(now + 1.8);
-      status.textContent = `Tocando ${target.name} (${target.code}) como referência.`;
-    } catch {
-      if (disposed || reference !== context) return;
+    const string = standardStrings.find(entry => entry.midi === targetMidi());
+    if (capture || reference || !string) return;
+    const target = noteForMidi(string.midi);
+    const player = new Audio(guitarNoteUrl(string.string));
+    reference = player;
+    setControls();
+    function finish(message) {
+      if (reference !== player) return;
       clearReference();
       setControls();
-      status.textContent = 'O navegador não conseguiu reproduzir a referência.';
+      status.textContent = message;
+    }
+    const failed = () => finish('Não foi possível tocar a gravação da corda. Tente novamente.');
+    player.onerror = failed;
+    player.onended = () => finish(`Referência ${target.name} concluída.`);
+    status.textContent = 'Carregando a gravação do violão…';
+    try {
+      await player.play();
+      if (reference === player) status.textContent = `Tocando ${string.string}ª corda · ${target.name} (${target.code}).`;
+    } catch {
+      failed();
     }
   }
 

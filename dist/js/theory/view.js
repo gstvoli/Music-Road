@@ -132,7 +132,7 @@ export function theoryView(id) {
 let audioContext;
 let playback;
 let playbackVersion = 0;
-const guitarRecordings = new Map();
+const recordings = new Map();
 // Each MP3 contains consecutive 2.4-second slots from the open string through fret 12.
 const guitarSlotSeconds = 2.4;
 
@@ -142,7 +142,7 @@ export function stopTheoryAudio() {
   playback = undefined;
   if (!previous) return;
   previous.output.disconnect();
-  previous.source?.stop();
+  previous.sources.forEach(source => source.stop());
   clearTimeout(previous.finished);
 }
 
@@ -154,7 +154,7 @@ async function startAudio() {
   if (version !== playbackVersion) return;
   const output = audioContext.createGain();
   output.connect(audioContext.destination);
-  playback = {output};
+  playback = {output, sources:[]};
   return playback;
 }
 
@@ -178,30 +178,44 @@ function noteFrequency(midi) {
 async function playLabExample(example, finish) {
   const audio = await startAudio();
   if (!audio) return;
+  const buffers = await Promise.all(example.events.map(event => event.recording ? loadRecording(event.recording) : null));
+  if (audio !== playback) return;
   const start = audioContext.currentTime + .08;
-  for (const event of example.events) {
-    for (const pitch of event.pitches) {
-      playTone(audio.output,start + event.at,noteFrequency(pitch),event.duration,event.volume / Math.sqrt(event.pitches.length),event.type);
+  example.events.forEach((event,index) => {
+    const time = start + event.at;
+    if (event.recording) {
+      const source = audioContext.createBufferSource();
+      const gain = audioContext.createGain();
+      source.buffer = buffers[index];
+      gain.gain.setValueAtTime(1,time + event.duration - .02);
+      gain.gain.linearRampToValueAtTime(0,time + event.duration);
+      source.connect(gain).connect(audio.output);
+      source.start(time,0,event.duration);
+      audio.sources.push(source);
+    } else {
+      for (const pitch of event.pitches) {
+        playTone(audio.output,time,noteFrequency(pitch),event.duration,event.volume / Math.sqrt(event.pitches.length),event.type);
+      }
     }
-  }
+  });
   audio.finished = setTimeout(finish,(example.duration + .08) * 1000);
 }
 
-function loadGuitarRecording(string) {
-  if (!guitarRecordings.has(string)) {
-    const request = fetch(new URL(`../../assets/violao-corda-${string}.mp3`, import.meta.url))
+function loadRecording(url) {
+  if (!recordings.has(url)) {
+    const request = fetch(url)
       .then(response => {
         if (!response.ok) throw new Error('A gravação não pôde ser carregada.');
         return response.arrayBuffer();
       })
       .then(encoded => audioContext.decodeAudioData(encoded))
       .catch(error => {
-        guitarRecordings.delete(string);
+        recordings.delete(url);
         throw error;
       });
-    guitarRecordings.set(string,request);
+    recordings.set(url,request);
   }
-  return guitarRecordings.get(string);
+  return recordings.get(url);
 }
 
 async function playGuitarNote(string, fret, feedback) {
@@ -211,7 +225,8 @@ async function playGuitarNote(string, fret, feedback) {
     const audio = await pending;
     if (!audio || !feedback.isConnected) return;
     feedback.textContent = 'Carregando gravação…';
-    const buffer = await loadGuitarRecording(string);
+    const url = new URL(`../../assets/violao-corda-${string}.mp3`, import.meta.url);
+    const buffer = await loadRecording(url.href);
     if (audio !== playback || !feedback.isConnected) return;
 
     const source = audioContext.createBufferSource();
@@ -219,11 +234,10 @@ async function playGuitarNote(string, fret, feedback) {
     source.connect(audio.output);
     source.onended = () => {
       if (audio !== playback) return;
-      audio.source = undefined;
       stopTheoryAudio();
     };
     source.start(0,fret * guitarSlotSeconds,guitarSlotSeconds);
-    audio.source = source;
+    audio.sources.push(source);
     const midi = strings[6 - string][1] + fret;
     feedback.textContent = `${pitchNames[midi % 12]} · oitava ${Math.floor(midi / 12) - 1}`;
   } catch {

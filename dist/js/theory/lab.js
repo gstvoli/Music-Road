@@ -1,12 +1,14 @@
 import { icon } from '../icons.js';
+import { guitarNoteUrl } from '../guitar.js';
 import { earModes, makeEarRound, noteEvent } from './ear.js';
 
 const meters = {
   '2/4':{beats:2, divisions:2}, '3/4':{beats:3, divisions:2}, '4/4':{beats:4, divisions:2},
   '6/8':{beats:2, divisions:3}, '9/8':{beats:3, divisions:3}, '12/8':{beats:4, divisions:3}
 };
+const guitarNote = (at, string, fret, duration) => ({at, recording:guitarNoteUrl(string,fret), duration});
 const writtenMelody = {
-  events:[noteEvent(0,52,.88),noteEvent(1,55,.88),noteEvent(2,59,3.42),noteEvent(5.5,55,.42),noteEvent(6,52,.88)],
+  events:[guitarNote(0,4,2,.88),guitarNote(1,3,0,.88),guitarNote(2,2,0,3.42),guitarNote(5.5,3,0,.42),guitarNote(6,4,2,.88)],
   duration:8
 };
 
@@ -43,7 +45,7 @@ export const labWidgets = {
   fingering:() => `
     <div class="card theory-interactive" data-theory-lab="fingering">
       ${heading('Ouça o final do arpejo','headphone')}
-      <p>Os quatro ataques estão no pulso a 60 BPM. Compare as notas que continuam soando com o corte conjunto no quinto clique.</p>
+      <p>Ouça as quatro cordas do violão a 60 BPM. Compare as notas que continuam soando com o corte conjunto no quinto clique.</p>
       <label class="field theory-string">Final do arpejo
         <select>
           <option value="sustain">Deixar soar</option>
@@ -159,7 +161,7 @@ function meterExample(meter) {
 
 function arpeggioExample(mute) {
   const end = mute ? 4 : 5.9;
-  const arpeggio = [45,57,60,64].map((midi,beat) => noteEvent(beat,midi,end - beat,.19,'triangle'));
+  const arpeggio = [[5,0],[3,2],[2,1],[1,0]].map(([string,fret],beat) => guitarNote(beat,string,fret,end - beat));
   const clicks = Array.from({length:6},(_,beat) => noteEvent(beat,beat === 0 || beat === 4 ? 77 : 82,.08,.09,'sine'));
   return {events:[...arpeggio,...clicks],duration:6};
 }
@@ -188,7 +190,7 @@ function bindPlayer(lab, sound, play, stop) {
         if (current === run) reset('Demonstração concluída.');
       });
     } catch {
-      if (current === run) reset('O navegador não conseguiu reproduzir o exemplo.');
+      if (current === run && lab.isConnected) reset('O navegador não conseguiu reproduzir o exemplo.');
     }
   });
   stopButton.addEventListener('click',() => reset('Áudio interrompido.'));

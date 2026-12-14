@@ -2,6 +2,13 @@
 
 [[Music Road|Índice]] · [[MR - Padrao de mudancas|Modelo de entrada]] · [[MR - Ambientes e publicacao|Ambientes e publicação]]
 
+### 2026-12-14 — exemplos de corda com violão gravado
+
+- **Mudança** — As seis referências do afinador, o arpejo de Lá menor e a melodia da aula de leitura passaram a usar cordas de violão de nylon gravadas. No arpejo, o clique continua marcando o pulso.
+- **Dependências e impacto** — `tuner/view.js` e `theory/lab.js` localizam as tomadas por corda e casa em `assets/violao/`. A teoria carrega as notas antes de agendar o exemplo para preservar o ritmo. [[MR - Afinador]] · [[MR - Teoria e audio]] · [[MR - Dependencias]]
+- **Verificação** — No Edge local, as seis referências tocaram e ficaram dentro de ±4 cents nas medições a 0,25, 0,5, 0,75 e 1 s. A troca de corda, o início do microfone simulado e a saída da tela interromperam a referência. Conferidos os quatro ataques e os dois finais do arpejo, a duração do Si ligado, o botão Parar, a recuperação de falha de carregamento, o braço na casa 12 e o exercício de percepção de acordes.
+- **Referência** — `feat(audio): usar cordas de violão gravadas`. Verificação local, sem publicação do site.
+
 ### 2026-12-14 — tutorial de apresentação do painel
 
 - **Mudança** — Adicionado ao código da versão principal um guia para a primeira visita ao painel. Cada um dos dez passos destaca um controle e explica seu uso. É possível avançar, pular e rever o guia pelo painel.
